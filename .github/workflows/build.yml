@@ -12,15 +12,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Accept Android Licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.5
 
       - name: local.properties
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Accept licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Fetch Stockfish
         run: |
@@ -29,7 +29,7 @@ jobs:
           chmod +x app/src/main/assets/stockfish
 
       - name: Build
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
